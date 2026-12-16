@@ -1052,6 +1052,11 @@ function VehicleCard({
 function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Vehicle) => void }) {
   const [selectedBrand, setSelectedBrand] = useState<string>("All");
   const brands = useMemo(() => ["All", ...Array.from(new Set(VEHICLES.map((v) => v.brand)))], []);
+  const filterScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollFilterBy = (delta: number) => {
+    filterScrollRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+  };
 
   const filteredVehicles = useMemo(
     () =>
@@ -1082,28 +1087,55 @@ function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Veh
           </p>
         </motion.div>
 
-        <div className="mt-8 sm:mt-10 flex justify-center">
-          <div className="max-w-full overflow-x-auto py-1">
-            <RubberSegment
-              items={brands}
-              value={selectedBrand}
-              onChange={(val) => setSelectedBrand(val)}
-              trackColor="#f3f5f6"
-              thumbColor="#363535"
-              textColor="#363535"
-              activeTextColor="#ffffff"
-              size="lg"
-              radius={999}
-              inset={4}
-              equalSlots
-              stretch={100}
-              squash={3}
-              speed={1}
-              glide={75}
-              draggable
-              aria-label="Filter vehicles by brand"
-            />
+        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollFilterBy(-160)}
+            aria-label="Scroll brands left"
+            className="md:hidden shrink-0 grid place-items-center w-9 h-9 rounded-full bg-[#f3f5f6] text-[#363535] hover:bg-[#e6eaec] active:scale-95 transition"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div className="relative min-w-0 max-w-full">
+            <div
+              ref={filterScrollRef}
+              className="max-w-full overflow-x-auto no-scrollbar py-1 scroll-smooth"
+            >
+              <RubberSegment
+                items={brands}
+                value={selectedBrand}
+                onChange={(val) => setSelectedBrand(val)}
+                trackColor="#f3f5f6"
+                thumbColor="#363535"
+                textColor="#363535"
+                activeTextColor="#ffffff"
+                size="lg"
+                radius={999}
+                inset={4}
+                equalSlots
+                stretch={100}
+                squash={3}
+                speed={1}
+                glide={75}
+                draggable
+                aria-label="Filter vehicles by brand"
+              />
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => scrollFilterBy(160)}
+            aria-label="Scroll brands right"
+            className="md:hidden shrink-0 grid place-items-center w-9 h-9 rounded-full bg-[#f3f5f6] text-[#363535] hover:bg-[#e6eaec] active:scale-95 transition"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
         </div>
 
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10">
