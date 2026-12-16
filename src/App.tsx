@@ -657,13 +657,16 @@ function HeroSection() {
       className="relative w-full overflow-hidden isolate bg-[#c4dce4] pb-12 lg:pb-0 lg:h-[clamp(820px,70vw,915px)]"
     >
       <div className="pointer-events-none absolute inset-x-[-0.35%] top-[-10.6%] bottom-0 -z-20">
-        <img
-          src={asset("810b8ccd17ff3bcb.webp")}
-          alt=""
-          fetchPriority="high"
-          decoding="sync"
-          className="block w-full h-full object-cover object-bottom"
-        />
+        <picture className="block w-full h-full">
+          <source media="(max-width: 767px)" srcSet={asset("hero-road-mobile.webp")} />
+          <img
+            src={asset("810b8ccd17ff3bcb.webp")}
+            alt=""
+            fetchPriority="high"
+            decoding="sync"
+            className="block w-full h-full object-cover object-bottom"
+          />
+        </picture>
       </div>
 
       <SiteHeader variant="hero" />
@@ -789,6 +792,8 @@ function HowItWorksSection() {
             <img
               src={asset("12aed7fd57e44d86.webp")}
               alt=""
+              loading="lazy"
+              decoding="async"
               className="block w-full h-full object-cover object-center"
             />
             <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white via-white/60 to-transparent" />
@@ -814,6 +819,8 @@ function HowItWorksSection() {
                 <img
                   src={asset("38f3e5dd7e7d820a.webp")}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   className="absolute left-[-27.97%] top-[-48.58%] w-[155.93%] h-[185.8%] max-w-none drop-shadow-[0_18px_20px_rgba(0,0,0,0.45)]"
                 />
               </div>
