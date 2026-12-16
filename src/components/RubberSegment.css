@@ -19,9 +19,7 @@
   grid-auto-flow: column;
   grid-auto-columns: auto;
   vertical-align: middle;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
+  width: max-content;
   padding: var(--rs-inset);
   border-radius: var(--rs-radius);
   background: var(--rs-track);

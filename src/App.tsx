@@ -1035,25 +1035,27 @@ function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Veh
         </div>
 
         <div className="mt-8 sm:mt-10 flex justify-center">
-          <RubberSegment
-            items={brands}
-            value={selectedBrand}
-            onChange={(val) => setSelectedBrand(val)}
-            trackColor="#f3f5f6"
-            thumbColor="#363535"
-            textColor="#363535"
-            activeTextColor="#ffffff"
-            size="lg"
-            radius={999}
-            inset={4}
-            equalSlots={false}
-            stretch={100}
-            squash={3}
-            speed={1}
-            glide={75}
-            draggable
-            aria-label="Filter vehicles by brand"
-          />
+          <div className="max-w-full overflow-x-auto py-1">
+            <RubberSegment
+              items={brands}
+              value={selectedBrand}
+              onChange={(val) => setSelectedBrand(val)}
+              trackColor="#f3f5f6"
+              thumbColor="#363535"
+              textColor="#363535"
+              activeTextColor="#ffffff"
+              size="lg"
+              radius={999}
+              inset={4}
+              equalSlots
+              stretch={100}
+              squash={3}
+              speed={1}
+              glide={75}
+              draggable
+              aria-label="Filter vehicles by brand"
+            />
+          </div>
         </div>
 
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10">
