@@ -384,7 +384,9 @@ function ReviewsCard({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -4, scale: 1.02 }}
+      transition={{ type: "spring", stiffness: 360, damping: 24 }}
       className="relative w-[312px] h-[159px] rounded-[30px]"
       aria-label="More than 50 customer reviews"
     >
@@ -427,14 +429,17 @@ function ReviewsCard({ compact = false }: { compact?: boolean }) {
           +50 Reviews
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 function HeroCarStage() {
   return (
-    <div
+    <motion.div
       aria-hidden="true"
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className="pointer-events-none relative mx-auto mt-3 lg:mt-0 lg:absolute lg:left-[50.15%] lg:bottom-[46px] lg:-translate-x-1/2 flex items-end justify-center w-[min(86vw,455px)] aspect-[455/345]"
     >
       <div
@@ -489,7 +494,7 @@ function HeroCarStage() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -672,40 +677,67 @@ function HeroSection() {
       <SiteHeader variant="hero" />
 
       <div className="relative z-10 flex flex-col items-center text-center w-[min(92%,640px)] mx-auto mt-6 sm:mt-8 lg:mt-[50px]">
-        <h1 className="max-w-[607px] font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(34px,9.2vw,52px)] lg:text-[64px] leading-[0.91] text-[#363535]">
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[607px] font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(34px,9.2vw,52px)] lg:text-[64px] leading-[0.91] text-[#363535]"
+        >
           Your trusted car dealership in berlin.
-        </h1>
-        <p className="max-w-[618px] mt-3.5 lg:mt-[18px] font-['Geist:Light'] font-light text-[clamp(16px,4.3vw,22px)] lg:text-[28px] leading-[0.99] text-[#363535]">
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[618px] mt-3.5 lg:mt-[18px] font-['Geist:Light'] font-light text-[clamp(16px,4.3vw,22px)] lg:text-[28px] leading-[0.99] text-[#363535]"
+        >
           Discover a curated selection of your favourite vehicle made affordable
-        </p>
+        </motion.p>
 
         <motion.a
           href="#collection"
-          whileHover={{ scale: 1.03, y: -2 }}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 420, damping: 24 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.94 }}
+          transition={{ type: "spring", stiffness: 420, damping: 22 }}
           className="group relative inline-flex items-center justify-between w-[264px] h-[54px] lg:w-[311px] lg:h-[62px] mt-5 lg:mt-[38px] pl-6 pr-[6px] lg:pr-[7px] rounded-[30px] bg-[#363535] text-white font-['Geist:Regular'] text-[19px] lg:text-[24px] leading-[0.9] hover:bg-[#1f1e1e] shadow-[0_12px_28px_rgba(35,35,35,0.22)]"
         >
           <span className="flex-1 text-center pr-1.5">Explore Vehicles</span>
-          <span className="flex items-center justify-center w-[72px] h-[44px] lg:w-[86px] lg:h-[51px] rounded-[30px] bg-white shrink-0 overflow-hidden">
-            <img
+          <motion.span
+            className="flex items-center justify-center w-[72px] h-[44px] lg:w-[86px] lg:h-[51px] rounded-[30px] bg-white shrink-0 overflow-hidden"
+            whileHover={{ scale: 1.04 }}
+          >
+            <motion.img
               src={asset("f3594df886dc1fb6.svg")}
               alt=""
-              className="block max-w-none scale-[0.85] lg:scale-100 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+              animate={{ x: [0, 5, 0] }}
+              transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 2.2, ease: "easeInOut" }}
+              className="block max-w-none scale-[0.85] lg:scale-100 transition-transform duration-300 ease-out group-hover:translate-x-2"
             />
-          </span>
+          </motion.span>
         </motion.a>
 
-        <div className="mt-4 lg:hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-4 lg:hidden"
+        >
           <ReviewsCard compact />
-        </div>
+        </motion.div>
       </div>
 
       <HeroCarStage />
 
-      <div className="hidden lg:block absolute right-[21px] bottom-[56px] z-20">
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden lg:block absolute right-[21px] bottom-[56px] z-20"
+      >
         <ReviewsCard />
-      </div>
+      </motion.div>
 
       <div
         aria-hidden="true"
@@ -931,12 +963,22 @@ function BrandLogoMarquee() {
 function VehicleCard({
   vehicle,
   onSelect,
+  index = 0,
 }: {
   vehicle: Vehicle;
   onSelect: (vehicle: Vehicle) => void;
+  index?: number;
 }) {
   return (
-    <article className="group">
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.985 }}
+      className="group"
+    >
       <button
         type="button"
         onClick={() => onSelect(vehicle)}
@@ -1003,7 +1045,7 @@ function VehicleCard({
           </div>
         </div>
       </button>
-    </article>
+    </motion.article>
   );
 }
 
@@ -1022,7 +1064,13 @@ function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Veh
   return (
     <section id="collection" className="py-16 sm:py-24 bg-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center"
+        >
           <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[28px] sm:text-[40px] leading-[0.91] text-[#363535]">
             Collection
           </p>
@@ -1032,7 +1080,7 @@ function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Veh
           <p className="max-w-[560px] mx-auto mt-4 font-['Geist:Light'] font-light text-[18px] sm:text-[22px] leading-[1.15] text-[#363535]/85">
             Click any vehicle to inspect full specifications, history, and message us directly on WhatsApp to discuss pricing and reserve.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-8 sm:mt-10 flex justify-center">
           <div className="max-w-full overflow-x-auto py-1">
@@ -1059,8 +1107,8 @@ function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Veh
         </div>
 
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10">
-          {filteredVehicles.map((vehicle) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} onSelect={onSelectVehicle} />
+          {filteredVehicles.map((vehicle, index) => (
+            <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} onSelect={onSelectVehicle} />
           ))}
         </div>
       </div>
@@ -1097,11 +1145,19 @@ function AboutSection() {
     <section id="about" className="py-16 sm:py-24 bg-[#f6f8f9]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
             <div className="relative rounded-[30px] overflow-hidden aspect-[4/3] bg-[#363535]">
               <img
                 src={asset("berlin-showroom.webp")}
                 alt="Berlin Auto glass showroom in Charlottenburg"
+                loading="lazy"
+                decoding="async"
                 className="block w-full h-full object-cover"
               />
               <div className="absolute left-4 bottom-4 right-4 sm:right-auto sm:max-w-[340px] rounded-[24px] p-4 sm:p-5">
@@ -1114,9 +1170,15 @@ function AboutSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
             <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[28px] sm:text-[36px] leading-[0.91] text-[#363535]">
               About Us
             </p>
@@ -1128,9 +1190,14 @@ function AboutSection() {
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
-              {stats.map((stat) => (
-                <div
+              {stats.map((stat, idx) => (
+                <motion.div
                   key={stat.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -3 }}
                   className="rounded-[24px] bg-white p-4 sm:p-5 border border-black/[0.06]"
                 >
                   <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[26px] sm:text-[36px] leading-[0.91] text-[#363535]">
@@ -1139,17 +1206,22 @@ function AboutSection() {
                   <p className="mt-2 font-['Geist:Regular'] text-[13px] sm:text-[15px] leading-[1.15] text-[#363535]/80">
                     {stat.label}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map((pillar, idx) => (
-            <div
+            <motion.div
               key={pillar.title}
-              className="rounded-[30px] bg-white p-6 sm:p-8 border border-black/[0.06]"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -5 }}
+              className="rounded-[30px] bg-white p-6 sm:p-8 border border-black/[0.06] transition-shadow hover:shadow-[0_14px_34px_rgba(54,53,53,0.08)]"
             >
               <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#363535] text-white font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] text-[20px]">
                 0{idx + 1}
@@ -1160,7 +1232,7 @@ function AboutSection() {
               <p className="mt-3 font-['Geist:Regular'] text-[16px] sm:text-[17px] leading-[1.35] text-[#363535]/85">
                 {pillar.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
