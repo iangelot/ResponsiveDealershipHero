@@ -40,7 +40,7 @@ const VEHICLES: Vehicle[] = [
     price: "$18,000",
     year: "2022",
     mileage: "21,000km",
-    image: asset("168eba8ed24830fb.png"),
+    image: asset("168eba8ed24830fb.webp"),
     bodyType: "Sports Sedan",
     transmission: "8-Speed M Steptronic",
     fuel: "Petrol · Twin-Turbo",
@@ -70,7 +70,7 @@ const VEHICLES: Vehicle[] = [
     price: "$24,500",
     year: "2023",
     mileage: "14,200km",
-    image: asset("car-mercedes-c63.png"),
+    image: asset("car-mercedes-c63.webp"),
     blendMultiply: true,
     bodyType: "Performance Coupe",
     transmission: "9-Speed AMG SPEEDSHIFT",
@@ -101,7 +101,7 @@ const VEHICLES: Vehicle[] = [
     price: "$22,900",
     year: "2023",
     mileage: "17,800km",
-    image: asset("car-audi-rs5.png"),
+    image: asset("car-audi-rs5.webp"),
     blendMultiply: true,
     bodyType: "5-Door Fastback",
     transmission: "8-Speed Tiptronic",
@@ -132,7 +132,7 @@ const VEHICLES: Vehicle[] = [
     price: "$16,800",
     year: "2022",
     mileage: "26,400km",
-    image: asset("car-toyota-supra.png"),
+    image: asset("car-toyota-supra.webp"),
     blendMultiply: true,
     bodyType: "Sports Coupe",
     transmission: "8-Speed Sport Automatic",
@@ -163,7 +163,7 @@ const VEHICLES: Vehicle[] = [
     price: "$19,400",
     year: "2024",
     mileage: "9,500km",
-    image: asset("car-hyundai-ioniq5n.png"),
+    image: asset("car-hyundai-ioniq5n.webp"),
     blendMultiply: true,
     bodyType: "Electric Performance SUV",
     transmission: "Single-Speed + N e-Shift",
@@ -194,7 +194,7 @@ const VEHICLES: Vehicle[] = [
     price: "$29,900",
     year: "2022",
     mileage: "18,900km",
-    image: asset("car-porsche-911.png"),
+    image: asset("car-porsche-911.webp"),
     blendMultiply: true,
     bodyType: "Iconic Sports Coupe",
     transmission: "8-Speed Porsche PDK",
@@ -264,25 +264,25 @@ const HOW_IT_WORKS_STEPS: StepItem[] = [
 const BRAND_LOGOS = [
   {
     name: "Mercedes-Benz",
-    src: asset("9e4eabe67f1ac3b3.png"),
+    src: asset("9e4eabe67f1ac3b3.webp"),
     boxClass: "w-[138px] h-[136px] sm:w-[172px] sm:h-[170px]",
     imgClass: "left-[-17.93%] top-[-18.71%] w-[136.78%] h-[138.04%]",
   },
   {
     name: "Audi",
-    src: asset("587efcbcf6fe301c.png"),
+    src: asset("587efcbcf6fe301c.webp"),
     boxClass: "w-[252px] h-[97px] sm:w-[324px] sm:h-[125px]",
     imgClass: "left-[-4.35%] top-[-89.44%] w-[108.7%] h-[281.69%]",
   },
   {
     name: "Toyota",
-    src: asset("00e78a0ddd5bb52b.png"),
+    src: asset("00e78a0ddd5bb52b.webp"),
     boxClass: "w-[168px] h-[116px] sm:w-[210px] sm:h-[145px]",
     imgClass: "left-[-8.85%] top-[-35.68%] w-[117.99%] h-[170.94%]",
   },
   {
     name: "Hyundai",
-    src: asset("2dd8f79ebdc27525.png"),
+    src: asset("2dd8f79ebdc27525.webp"),
     boxClass: "w-[212px] h-[107px] sm:w-[266px] sm:h-[134px]",
     imgClass: "left-[-3.67%] top-[-7.85%] w-[107.77%] h-[116.86%]",
   },
@@ -343,21 +343,21 @@ function ReviewsCard({ compact = false }: { compact?: boolean }) {
         <GlassSurface className="rounded-[26px]" />
         <div className="relative z-10 flex items-center justify-center">
           <img
-            src={asset("1b67404a0363bc9b.png")}
+            src={asset("1b67404a0363bc9b.webp")}
             width={56}
             height={56}
             alt=""
             className="block w-[56px] h-[56px] rounded-full object-cover"
           />
           <img
-            src={asset("62e12b4a35f95251.png")}
+            src={asset("62e12b4a35f95251.webp")}
             width={56}
             height={56}
             alt=""
             className="block w-[56px] h-[56px] -ml-[16px] rounded-full object-cover"
           />
           <img
-            src={asset("2253be12f94c5425.png")}
+            src={asset("2253be12f94c5425.webp")}
             width={56}
             height={56}
             alt=""
@@ -391,21 +391,21 @@ function ReviewsCard({ compact = false }: { compact?: boolean }) {
       <GlassSurface className="rounded-[30px]" />
       <div className="relative z-10 w-full h-full">
         <img
-          src={asset("1b67404a0363bc9b.png")}
+          src={asset("1b67404a0363bc9b.webp")}
           width={92}
           height={92}
           alt=""
           className="absolute left-[23px] top-[21px] block w-[92px] h-[92px] rounded-full object-cover"
         />
         <img
-          src={asset("62e12b4a35f95251.png")}
+          src={asset("62e12b4a35f95251.webp")}
           width={92}
           height={92}
           alt=""
           className="absolute left-[84px] top-[21px] block w-[92px] h-[92px] rounded-full object-cover"
         />
         <img
-          src={asset("2253be12f94c5425.png")}
+          src={asset("2253be12f94c5425.webp")}
           width={92}
           height={92}
           alt=""
@@ -451,7 +451,7 @@ function HeroCarStage() {
 
         <div className="absolute left-[5.5px] top-0 w-[443px] h-[345px] overflow-hidden">
           <img
-            src={asset("37c3dbfa98bda5f7.png")}
+            src={asset("37c3dbfa98bda5f7.webp")}
             alt=""
             className="absolute left-[-4.07%] top-[-23.91%] w-[108.47%] h-[139.13%] max-w-none"
           />
@@ -550,7 +550,7 @@ function SiteHeader({
         className="flex items-center gap-3 shrink-0"
       >
         <img
-          src={asset("332f3c3d81f29d94.png")}
+          src={asset("332f3c3d81f29d94.webp")}
           alt=""
           className={`block object-contain shrink-0 w-[46px] h-[46px] lg:w-[62px] lg:h-[62px] ${variant === "solid" ? "invert brightness-25" : ""
             }`}
@@ -658,7 +658,7 @@ function HeroSection() {
     >
       <div className="pointer-events-none absolute inset-x-[-0.35%] top-[-10.6%] bottom-0 -z-20">
         <img
-          src={asset("810b8ccd17ff3bcb.png")}
+          src={asset("810b8ccd17ff3bcb.webp")}
           alt=""
           fetchPriority="high"
           decoding="sync"
@@ -770,7 +770,7 @@ function HowItWorksSection() {
         </h2>
         <div className="relative w-[64px] h-[68px] sm:w-[86px] sm:h-[91px] overflow-hidden shrink-0" aria-hidden="true">
           <img
-            src={asset("473348915e9924cf.png")}
+            src={asset("473348915e9924cf.webp")}
             alt=""
             className="absolute left-[-14.25%] top-[-6.29%] w-[377.4%] h-[238.69%] max-w-none pointer-events-none"
           />
@@ -787,7 +787,7 @@ function HowItWorksSection() {
             className="absolute top-0 bottom-0 left-2 sm:left-5 md:left-1/2 md:-translate-x-1/2 w-[96px] sm:w-[116px] md:w-[230px] lg:w-[305px] overflow-hidden"
           >
             <img
-              src={asset("12aed7fd57e44d86.png")}
+              src={asset("12aed7fd57e44d86.webp")}
               alt=""
               className="block w-full h-full object-cover object-center"
             />
@@ -812,7 +812,7 @@ function HowItWorksSection() {
               <div className="absolute left-1/2 -bottom-10 -translate-x-1/2 w-[116px] h-[64px] rounded-full bg-white/35 blur-xl" />
               <div className="absolute inset-0 overflow-hidden">
                 <img
-                  src={asset("38f3e5dd7e7d820a.png")}
+                  src={asset("38f3e5dd7e7d820a.webp")}
                   alt=""
                   className="absolute left-[-27.97%] top-[-48.58%] w-[155.93%] h-[185.8%] max-w-none drop-shadow-[0_18px_20px_rgba(0,0,0,0.45)]"
                 />
@@ -1091,7 +1091,7 @@ function AboutSection() {
           <div className="lg:col-span-6">
             <div className="relative rounded-[30px] overflow-hidden aspect-[4/3] bg-[#363535]">
               <img
-                src={asset("berlin-showroom.png")}
+                src={asset("berlin-showroom.webp")}
                 alt="Berlin Auto glass showroom in Charlottenburg"
                 className="block w-full h-full object-cover"
               />
@@ -1373,7 +1373,7 @@ function SiteFooter({ onNavigateHome }: { onNavigateHome?: () => void }) {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3.5">
               <img
-                src={asset("332f3c3d81f29d94.png")}
+                src={asset("332f3c3d81f29d94.webp")}
                 alt="Berlin Auto emblem"
                 className="w-[52px] h-[52px] object-contain"
               />
