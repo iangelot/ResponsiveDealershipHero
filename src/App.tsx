@@ -1851,6 +1851,53 @@ export default function App() {
   const [activeVehicle, setActiveVehicle] = useState<Vehicle | null>(() => parseVehicleFromHash());
 
   useEffect(() => {
+    // Lightweight client-side deterrents against casual saving, image dragging, and scraping
+    if (window.top && window.top !== window.self) {
+      try {
+        window.top.location.href = window.self.location.href;
+      } catch {
+        // Ignore cross-origin frame access error
+      }
+    }
+
+    const onContextMenu = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) {
+        return;
+      }
+      e.preventDefault();
+    };
+
+    const onDragStart = (e: DragEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.tagName === "IMG") {
+        e.preventDefault();
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const mod = e.ctrlKey || e.metaKey;
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (mod && (key === "s" || key === "u")) ||
+        (mod && e.shiftKey && (key === "i" || key === "j" || key === "c"))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("contextmenu", onContextMenu);
+    document.addEventListener("dragstart", onDragStart);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("contextmenu", onContextMenu);
+      document.removeEventListener("dragstart", onDragStart);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
     const onHashChange = () => {
       const matched = parseVehicleFromHash();
       setActiveVehicle(matched);
