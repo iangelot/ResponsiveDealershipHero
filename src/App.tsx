@@ -1364,9 +1364,14 @@ function ContactSection() {
 
 function SiteFooter({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
-    <footer id="socials" className="relative bg-[#363535] text-white pt-0 pb-10 overflow-hidden">
-      <div className="w-full overflow-hidden text-center select-none">
-        <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(44px,14.2vw,204px)] leading-[0.76] tracking-tight text-white whitespace-nowrap -mt-[0.06em]">
+    <footer id="socials" className="relative bg-[#363535] text-white pb-10 overflow-x-clip">
+      {/* White-on-white top seam: top ~15% of BERLIN AUTO sits over white, bottom ~85% over #363535 */}
+      <div className="relative w-full bg-white text-center select-none overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[22%] bg-[#363535]"
+        />
+        <p className="relative z-10 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(44px,14.2vw,204px)] leading-[0.88] tracking-tight text-white whitespace-nowrap">
           BERLIN AUTO
         </p>
       </div>
