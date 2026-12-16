@@ -1369,7 +1369,7 @@ function SiteFooter({ onNavigateHome }: { onNavigateHome?: () => void }) {
       <div className="relative w-full bg-white text-center select-none overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-[22%] bg-[#363535]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[13%] bg-[#363535]"
         />
         <p className="relative z-10 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(44px,14.2vw,204px)] leading-[0.88] tracking-tight text-white whitespace-nowrap">
           BERLIN AUTO
