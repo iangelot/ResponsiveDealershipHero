@@ -309,19 +309,16 @@ function MenuIcon({ open }: { open: boolean }) {
   return (
     <span className="relative block w-[18px] h-[14px]" aria-hidden="true">
       <span
-        className={`absolute left-0 w-[18px] h-[1.75px] rounded-full bg-current transition-all duration-200 ${
-          open ? "top-[6px] rotate-45" : "top-[1px]"
-        }`}
+        className={`absolute left-0 w-[18px] h-[1.75px] rounded-full bg-current transition-all duration-200 ${open ? "top-[6px] rotate-45" : "top-[1px]"
+          }`}
       />
       <span
-        className={`absolute left-0 top-[6px] w-[18px] h-[1.75px] rounded-full bg-current transition-opacity duration-200 ${
-          open ? "opacity-0" : "opacity-100"
-        }`}
+        className={`absolute left-0 top-[6px] w-[18px] h-[1.75px] rounded-full bg-current transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"
+          }`}
       />
       <span
-        className={`absolute left-0 w-[18px] h-[1.75px] rounded-full bg-current transition-all duration-200 ${
-          open ? "top-[6px] -rotate-45" : "top-[11px]"
-        }`}
+        className={`absolute left-0 w-[18px] h-[1.75px] rounded-full bg-current transition-all duration-200 ${open ? "top-[6px] -rotate-45" : "top-[11px]"
+          }`}
       />
     </span>
   );
@@ -536,11 +533,10 @@ function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className={`relative z-30 flex items-center justify-between gap-4 w-full px-4 sm:px-8 lg:px-12 ${
-        variant === "hero"
-          ? "pt-5 lg:pt-[34px]"
-          : "py-5 bg-[#eff4f6]/90 backdrop-blur-md border-b border-black/5"
-      }`}
+      className={`relative z-30 flex items-center justify-between gap-4 w-full px-4 sm:px-8 lg:px-12 ${variant === "hero"
+        ? "pt-5 lg:pt-[34px]"
+        : "py-5 bg-[#eff4f6]/90 backdrop-blur-md border-b border-black/5"
+        }`}
     >
       <a
         href="#"
@@ -556,9 +552,8 @@ function SiteHeader({
         <img
           src={asset("332f3c3d81f29d94.png")}
           alt=""
-          className={`block object-contain shrink-0 w-[46px] h-[46px] lg:w-[62px] lg:h-[62px] ${
-            variant === "solid" ? "invert brightness-25" : ""
-          }`}
+          className={`block object-contain shrink-0 w-[46px] h-[46px] lg:w-[62px] lg:h-[62px] ${variant === "solid" ? "invert brightness-25" : ""
+            }`}
         />
       </a>
 
@@ -842,9 +837,8 @@ function HowItWorksSection() {
             return (
               <div
                 key={step.number}
-                className={`absolute ${verticalPositionClass} ${sidePlacementClass} transition-all duration-700 ease-out ${
-                  isRevealed ? "opacity-100 translate-y-0" : "opacity-15 translate-y-8"
-                }`}
+                className={`absolute ${verticalPositionClass} ${sidePlacementClass} transition-all duration-700 ease-out ${isRevealed ? "opacity-100 translate-y-0" : "opacity-15 translate-y-8"
+                  }`}
               >
                 {step.align === "left" ? (
                   <div className="flex flex-col items-start md:items-center lg:items-start max-w-[468px]">
@@ -945,9 +939,8 @@ function VehicleCard({
           <img
             src={vehicle.image}
             alt={`${vehicle.year} ${vehicle.fullTitle}`}
-            className={`w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.04] ${
-              vehicle.blendMultiply ? "mix-blend-multiply" : ""
-            }`}
+            className={`w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.04] ${vehicle.blendMultiply ? "mix-blend-multiply" : ""
+              }`}
           />
         </div>
 
@@ -1177,9 +1170,8 @@ function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const customMessage = `Hello Berlin Auto! My name is ${name || "a prospective buyer"}${
-      contactInfo ? ` (${contactInfo})` : ""
-    }. I would like to discuss ${selectedCar}.${notes ? ` Message: ${notes}` : ""}`;
+    const customMessage = `Hello Berlin Auto! My name is ${name || "a prospective buyer"}${contactInfo ? ` (${contactInfo})` : ""
+      }. I would like to discuss ${selectedCar}.${notes ? ` Message: ${notes}` : ""}`;
     setSubmitted(true);
     window.open(buildWhatsAppUrl(customMessage), "_blank", "noopener,noreferrer");
   };
@@ -1326,9 +1318,8 @@ function ContactSection() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                 <FoldSend
                   onSend={async () => {
-                    const customMessage = `Hello Berlin Auto! My name is ${name || "a prospective buyer"}${
-                      contactInfo ? ` (${contactInfo})` : ""
-                    }. I would like to discuss ${selectedCar}.${notes ? ` Message: ${notes}` : ""}`;
+                    const customMessage = `Hello Berlin Auto! My name is ${name || "a prospective buyer"}${contactInfo ? ` (${contactInfo})` : ""
+                      }. I would like to discuss ${selectedCar}.${notes ? ` Message: ${notes}` : ""}`;
                     setSubmitted(true);
                     window.open(buildWhatsAppUrl(customMessage), "_blank", "noopener,noreferrer");
                   }}
@@ -1364,8 +1355,8 @@ function ContactSection() {
 
 function SiteFooter({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
-    <footer id="socials" className="relative bg-[#363535] text-white pb-10 overflow-x-clip">
-      {/* White-on-white top seam: top ~15% of BERLIN AUTO sits over white, bottom ~85% over #363535 */}
+    <footer id="socials" className="relative bg-white text-white overflow-x-clip">
+      {/* White-on-white top seam: top ~13% of BERLIN AUTO sits over white, bottom ~87% over #363535 */}
       <div className="relative w-full bg-white text-center select-none overflow-hidden">
         <div
           aria-hidden="true"
@@ -1376,7 +1367,8 @@ function SiteFooter({ onNavigateHome }: { onNavigateHome?: () => void }) {
         </p>
       </div>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 mt-10 sm:mt-16">
+      <div className="relative z-10 -mt-px bg-[#363535] pt-10 sm:pt-16 pb-10">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3.5">
@@ -1489,6 +1481,7 @@ function SiteFooter({ onNavigateHome }: { onNavigateHome?: () => void }) {
           </div>
         </div>
       </div>
+      </div>
     </footer>
   );
 }
@@ -1551,9 +1544,8 @@ function VehicleDetailPage({
               <img
                 src={vehicle.image}
                 alt={`${vehicle.year} ${vehicle.fullTitle}`}
-                className={`w-full h-full object-contain ${
-                  vehicle.blendMultiply ? "mix-blend-multiply" : ""
-                }`}
+                className={`w-full h-full object-contain ${vehicle.blendMultiply ? "mix-blend-multiply" : ""
+                  }`}
               />
             </div>
 
