@@ -1117,52 +1117,107 @@ function CollectionSection({ onSelectVehicle }: { onSelectVehicle: (vehicle: Veh
 }
 
 function AboutSection() {
-  const pillars = [
+  const leftFeatures = [
     {
-      title: "150-Point Certified Inspection",
+      title: "150-Point DEKRA Inspection",
       description:
-        "Every vehicle undergoes rigorous mechanical, diagnostic, and paint-depth verification in our Berlin workshop before listing.",
+        "Every vehicle passes mechanical, diagnostic, and paint-depth verification in our Berlin workshop before listing.",
     },
     {
       title: "Direct Transparent Pricing",
       description:
-        "No hidden broker markups. Speak directly with our team to discuss pricing, flexible reservation deposits, and export or local registration.",
+        "Zero hidden broker markups. Negotiate directly with our team on price, reservation deposits, and registration.",
+    },
+  ];
+
+  const rightFeatures = [
+    {
+      title: "12-Month EU Warranty",
+      description:
+        "Comprehensive powertrain and electronics coverage across Germany and the European Union from day one.",
     },
     {
-      title: "12-Month Comprehensive Warranty",
+      title: "Doorstep Delivery & Export",
       description:
-        "Drive away with confidence backed by full European powertrain and electronics coverage plus doorstep delivery across Germany.",
+        "Collect in Charlottenburg or schedule enclosed delivery anywhere in Germany, Europe, or international port.",
     },
   ];
 
   const stats = [
-    { value: "500+", label: "Vehicles Delivered" },
+    { value: "+500", label: "Vehicles Delivered" },
     { value: "4.9/5", label: "Verified Buyer Rating" },
-    { value: "100%", label: "DEKRA Inspected" },
+    { value: "100%", label: "DEKRA Certified" },
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-[#f6f8f9]">
+    <section id="about" className="py-16 sm:py-24 bg-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Centered Editorial Header matching How It Works & Collection */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-[740px] mx-auto"
+        >
+          <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[28px] sm:text-[40px] leading-[0.91] text-[#363535]">
+            About Us
+          </p>
+          <h2 className="mt-3 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(34px,6.5vw,58px)] leading-[0.92] text-[#363535]">
+            Curated German engineering, made accessible.
+          </h2>
+          <p className="mt-4 font-['Geist:Light'] font-light text-[18px] sm:text-[22px] leading-[1.2] text-[#363535]/85">
+            Founded in Berlin, we hand-select low-mileage performance and executive cars from verified collections—combining showroom pedigree with direct personal service.
+          </p>
+        </motion.div>
+
+        {/* 21st.dev-inspired 3-Column Symmetrical Showcase */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left 2 Features */}
+          <div className="lg:col-span-4 space-y-8 sm:space-y-10">
+            {leftFeatures.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="group rounded-[26px] border border-black/[0.06] bg-[#fafbfc] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(54,53,53,0.07)]"
+              >
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#363535] text-white">
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 className="mt-4 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[22px] sm:text-[24px] leading-[0.98] text-[#363535]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 font-['Geist:Regular'] text-[15px] sm:text-[16px] leading-[1.4] text-[#363535]/80">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Center Tall Showroom Showcase */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-4"
           >
-            <div className="relative rounded-[30px] overflow-hidden aspect-[4/3] bg-[#363535]">
+            <div className="group relative rounded-[32px] overflow-hidden aspect-[4/5] bg-[#363535] shadow-[0_22px_50px_rgba(54,53,53,0.14)]">
               <img
                 src={asset("berlin-showroom.webp")}
                 alt="Berlin Auto glass showroom in Charlottenburg"
                 loading="lazy"
                 decoding="async"
-                className="block w-full h-full object-cover"
+                className="block w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute left-4 bottom-4 right-4 sm:right-auto sm:max-w-[340px] rounded-[24px] p-4 sm:p-5">
-                <GlassSurface className="rounded-[24px] !bg-white/40" />
-                <p className="relative z-10 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[20px] sm:text-[22px] leading-[0.95] text-[#1f1e1e]">
+              <div className="absolute inset-x-4 bottom-4 rounded-[22px] p-4 sm:p-5">
+                <GlassSurface className="rounded-[22px] !bg-white/45" />
+                <p className="relative z-10 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[20px] leading-[0.95] text-[#1f1e1e]">
                   Charlottenburg Showroom
                 </p>
                 <p className="relative z-10 mt-1 font-['Geist:Medium'] font-medium text-[14px] text-[#1f1e1e]/85">
@@ -1172,65 +1227,48 @@ function AboutSection() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[28px] sm:text-[36px] leading-[0.91] text-[#363535]">
-              About Us
-            </p>
-            <h2 className="mt-3 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(34px,6vw,56px)] leading-[0.92] text-[#363535]">
-              Curated German engineering, made accessible.
-            </h2>
-            <p className="mt-5 font-['Geist:Light'] font-light text-[18px] sm:text-[22px] leading-[1.22] text-[#363535]">
-              Founded in Berlin, we hand-select low-mileage performance and executive vehicles from verified private and fleet collections—combining showroom pedigree with direct, personal negotiation.
-            </p>
-
-            <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
-              {stats.map((stat, idx) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -3 }}
-                  className="rounded-[24px] bg-white p-4 sm:p-5 border border-black/[0.06]"
-                >
-                  <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[26px] sm:text-[36px] leading-[0.91] text-[#363535]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2 font-['Geist:Regular'] text-[13px] sm:text-[15px] leading-[1.15] text-[#363535]/80">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          {/* Right 2 Features */}
+          <div className="lg:col-span-4 space-y-8 sm:space-y-10">
+            {rightFeatures.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="group rounded-[26px] border border-black/[0.06] bg-[#fafbfc] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(54,53,53,0.07)]"
+              >
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#363535] text-white">
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
+                  </svg>
+                </div>
+                <h3 className="mt-4 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[22px] sm:text-[24px] leading-[0.98] text-[#363535]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 font-['Geist:Regular'] text-[15px] sm:text-[16px] leading-[1.4] text-[#363535]/80">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {pillars.map((pillar, idx) => (
+        {/* Clean Editorial Metrics Strip */}
+        <div className="mt-12 sm:mt-16 pt-10 border-t border-black/[0.08] grid grid-cols-3 gap-4 sm:gap-8 text-center">
+          {stats.map((stat, idx) => (
             <motion.div
-              key={pillar.title}
-              initial={{ opacity: 0, y: 20 }}
+              key={stat.label}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -5 }}
-              className="rounded-[30px] bg-white p-6 sm:p-8 border border-black/[0.06] transition-shadow hover:shadow-[0_14px_34px_rgba(54,53,53,0.08)]"
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#363535] text-white font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] text-[20px]">
-                0{idx + 1}
-              </span>
-              <h3 className="mt-5 font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[24px] sm:text-[28px] leading-[0.95] text-[#363535]">
-                {pillar.title}
-              </h3>
-              <p className="mt-3 font-['Geist:Regular'] text-[16px] sm:text-[17px] leading-[1.35] text-[#363535]/85">
-                {pillar.description}
+              <p className="font-['FONTSPRING_DEMO_-_Visby_CF_Extra_Bold:Regular'] font-extrabold text-[clamp(28px,5vw,52px)] leading-[0.91] text-[#363535]">
+                {stat.value}
+              </p>
+              <p className="mt-2 font-['Geist:Regular'] text-[13px] sm:text-[16px] text-[#363535]/75">
+                {stat.label}
               </p>
             </motion.div>
           ))}
